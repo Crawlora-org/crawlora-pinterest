@@ -1,0 +1,1006 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.Board": {
+      "properties": {
+        "cover_image_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the board the typed members do not model,\nmirroring Pinterest's board object (the full owner, cover images, collaborators, category\nand any field Pinterest adds later).",
+          "type": "object"
+        },
+        "follower_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "owner_username": {
+          "type": "string"
+        },
+        "pin_count": {
+          "type": "integer"
+        },
+        "privacy": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.BoardResponse": {
+      "properties": {
+        "cover_image_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the board the typed members do not model,\nmirroring Pinterest's board object (the full owner, cover images, collaborators, category\nand any field Pinterest adds later).",
+          "type": "object"
+        },
+        "follower_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "owner_username": {
+          "type": "string"
+        },
+        "pin_count": {
+          "type": "integer"
+        },
+        "pins": {
+          "items": {
+            "$ref": "#/definitions/pinterest.PinSummary"
+          },
+          "type": "array"
+        },
+        "pins_extras": {
+          "description": "PinsExtras carries the non-pin cards Pinterest mixes into the board feed (promo and\ndivider stories) under `skipped_results`.",
+          "type": "object"
+        },
+        "privacy": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "description": "Top-level Pinterest Ideas categories.",
+          "items": {
+            "$ref": "#/definitions/pinterest.Category"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.Category": {
+      "properties": {
+        "id": {
+          "description": "Pinterest category id. Use it with the ideas endpoint.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Category name as shown on Pinterest.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "URL slug of the category.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.IdeaResponse": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the interest this response does not model,\nmirroring Pinterest's interest object (breadcrumbs, images, related interests and so on).",
+          "type": "object"
+        },
+        "follower_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pins": {
+          "items": {
+            "$ref": "#/definitions/pinterest.PinSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.PinDetail": {
+      "properties": {
+        "board_name": {
+          "description": "Name of the board the pin is saved to.",
+          "type": "string"
+        },
+        "comment_count": {
+          "type": "integer"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "description": {
+          "description": "Description text of the pin as Pinterest shows it.",
+          "type": "string"
+        },
+        "domain": {
+          "description": "Domain of the website the pin links to, or `Uploaded by user` for pins uploaded directly.",
+          "type": "string"
+        },
+        "dominant_color": {
+          "description": "Dominant color of the pin image, as a hex code such as `#6a2f18`.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of this pin the typed members do not model, mirroring\nthe shape of Pinterest's pin object: every image size under `images` (only one URL is\nsurfaced above), the full `pinner` and `board` objects, videos, rich metadata, counts and\nany field Pinterest adds later.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Pinterest pin id.",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the pin image.",
+          "type": "string"
+        },
+        "link": {
+          "description": "Destination URL the pin links to.",
+          "type": "string"
+        },
+        "pinner_username": {
+          "description": "Username of the account that saved the pin.",
+          "type": "string"
+        },
+        "repin_count": {
+          "type": "integer"
+        },
+        "title": {
+          "description": "Title of the pin as Pinterest shows it.",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the pin's page on Pinterest.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.PinSummary": {
+      "properties": {
+        "board_name": {
+          "description": "Name of the board the pin is saved to.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Description text of the pin as Pinterest shows it.",
+          "type": "string"
+        },
+        "domain": {
+          "description": "Domain of the website the pin links to, or `Uploaded by user` for pins uploaded directly.",
+          "type": "string"
+        },
+        "dominant_color": {
+          "description": "Dominant color of the pin image, as a hex code such as `#6a2f18`.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of this pin the typed members do not model, mirroring\nthe shape of Pinterest's pin object: every image size under `images` (only one URL is\nsurfaced above), the full `pinner` and `board` objects, videos, rich metadata, counts and\nany field Pinterest adds later.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Pinterest pin id.",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the pin image.",
+          "type": "string"
+        },
+        "link": {
+          "description": "Destination URL the pin links to.",
+          "type": "string"
+        },
+        "pinner_username": {
+          "description": "Username of the account that saved the pin.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the pin as Pinterest shows it.",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the pin's page on Pinterest.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the upstream search members this response does not model, and the non-pin\ncards Pinterest mixes into the results (promo and divider stories) under `skipped_results`.",
+          "type": "object"
+        },
+        "pins": {
+          "items": {
+            "$ref": "#/definitions/pinterest.PinSummary"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.User": {
+      "properties": {
+        "about": {
+          "description": "Bio text from the profile.",
+          "type": "string"
+        },
+        "avatar_url": {
+          "description": "URL of the profile picture.",
+          "type": "string"
+        },
+        "board_count": {
+          "description": "Number of boards on the profile.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the profile the typed members do not model,\nmirroring Pinterest's user object: every avatar size, the profile's location and\nsocial links, counts and any field Pinterest adds later.",
+          "type": "object"
+        },
+        "follower_count": {
+          "description": "Number of accounts following the user.",
+          "type": "integer"
+        },
+        "following_count": {
+          "description": "Number of accounts the user follows.",
+          "type": "integer"
+        },
+        "full_name": {
+          "description": "Display name shown on the profile.",
+          "type": "string"
+        },
+        "is_verified_merchant": {
+          "description": "Whether Pinterest marks the account as a verified merchant.",
+          "type": "boolean"
+        },
+        "pin_count": {
+          "description": "Number of pins on the profile.",
+          "type": "integer"
+        },
+        "username": {
+          "description": "Pinterest username of the profile.",
+          "type": "string"
+        },
+        "website_url": {
+          "description": "Website URL listed on the profile.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.UserBoardsResponse": {
+      "properties": {
+        "boards": {
+          "items": {
+            "$ref": "#/definitions/pinterest.Board"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the non-board modules Pinterest mixes into the boards feed (such as the\nsynthetic \"All Pins\" story tile) under `skipped_results`.",
+          "type": "object"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.UserPinsResponse": {
+      "properties": {
+        "pins": {
+          "description": "Pins from the user's profile.",
+          "items": {
+            "$ref": "#/definitions/pinterest.PinSummary"
+          },
+          "type": "array"
+        },
+        "username": {
+          "description": "Pinterest username that was requested.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.boardResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pinterest.BoardResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pinterest.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.ideaResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pinterest.IdeaResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.pinResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pinterest.PinDetail"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pinterest.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.userBoardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pinterest.UserBoardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.userPinsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pinterest.UserPinsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pinterest.userResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pinterest.User"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/pinterest/board/{username}/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Pinterest board's metadata (name, description, cover image, pin/follower counts, owner) plus a page of pins from that board. Public data sourced from Pinterest's own board pages.",
+        "operationId": "pinterest-board",
+        "parameters": [
+          {
+            "description": "Pinterest username that owns the board",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "patrontequila"
+          },
+          {
+            "description": "Board URL slug, from the board's own /{username}/{slug}/ URL",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "el-cafecito"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pinterest.boardResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pinterest board's detail",
+        "tags": [
+          "pinterest"
+        ]
+      }
+    },
+    "/pinterest/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Pinterest's top-level \"Ideas\" category taxonomy (e.g. \"Animals\", \"Home Decor\", \"Food And Drink\"). Each entry's id is usable directly with GET /pinterest/ideas/{id}. Public data sourced from Pinterest's own ideas.pinterest.com-style category hub.",
+        "operationId": "pinterest-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pinterest.categoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Pinterest's \"Ideas\" category list",
+        "tags": [
+          "pinterest"
+        ]
+      }
+    },
+    "/pinterest/ideas/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one \"Ideas\" category's metadata (name, description, follower count) plus a page of pins from that category's feed. Public data sourced from Pinterest's own ideas category pages.",
+        "operationId": "pinterest-idea",
+        "parameters": [
+          {
+            "description": "Pinterest ideas category id. See GET /pinterest/categories for the full list.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "925056443165"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pinterest.ideaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pinterest \"Ideas\" category's detail feed",
+        "tags": [
+          "pinterest"
+        ]
+      }
+    },
+    "/pinterest/pin/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a single Pinterest pin's full detail: title, description, image, board, pinner, comment count, save count, and creation time. Public data sourced from Pinterest's own pin pages.",
+        "operationId": "pinterest-pin",
+        "parameters": [
+          {
+            "description": "Pinterest pin id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "52846995624279072"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pinterest.pinResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pinterest pin's full detail",
+        "tags": [
+          "pinterest"
+        ]
+      }
+    },
+    "/pinterest/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns public Pinterest pins matching a text query: title, description, image, board, and pinner for each result. Public data sourced from Pinterest's own web search.",
+        "operationId": "pinterest-search",
+        "parameters": [
+          {
+            "description": "Search text",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "minimalist living room"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pinterest.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Pinterest pins",
+        "tags": [
+          "pinterest"
+        ]
+      }
+    },
+    "/pinterest/user/{username}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Pinterest user's public profile: display name, bio, website, avatar, and follower/following/pin/board counts. Public data sourced from Pinterest's own profile pages.",
+        "operationId": "pinterest-user",
+        "parameters": [
+          {
+            "description": "Pinterest username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "patrontequila"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pinterest.userResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pinterest user's public profile",
+        "tags": [
+          "pinterest"
+        ]
+      }
+    },
+    "/pinterest/user/{username}/boards": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of a Pinterest user's own boards: name, description, cover image, and pin/follower counts for each. Public data sourced from Pinterest's own profile pages.",
+        "operationId": "pinterest-user-boards",
+        "parameters": [
+          {
+            "description": "Pinterest username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "patrontequila"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pinterest.userBoardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pinterest user's boards",
+        "tags": [
+          "pinterest"
+        ]
+      }
+    },
+    "/pinterest/user/{username}/pins": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of a Pinterest user's own pins: title, description, image, board, and pinner for each. Public data sourced from Pinterest's own profile pages.",
+        "operationId": "pinterest-user-pins",
+        "parameters": [
+          {
+            "description": "Pinterest username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "patrontequila"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pinterest.userPinsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Pinterest user's own pins",
+        "tags": [
+          "pinterest"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "pinterest"
+    }
+  ]
+}
