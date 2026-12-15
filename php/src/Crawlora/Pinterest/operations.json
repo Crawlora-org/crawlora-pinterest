@@ -1,0 +1,245 @@
+{
+  "platform": "pinterest",
+  "operationCount": 8,
+  "operationIds": [
+    "pinterest-board",
+    "pinterest-categories",
+    "pinterest-idea",
+    "pinterest-pin",
+    "pinterest-search",
+    "pinterest-user",
+    "pinterest-user-boards",
+    "pinterest-user-pins"
+  ],
+  "methods": {
+    "board": "pinterest-board",
+    "categories": "pinterest-categories",
+    "idea": "pinterest-idea",
+    "pin": "pinterest-pin",
+    "search": "pinterest-search",
+    "user": "pinterest-user",
+    "user_boards": "pinterest-user-boards",
+    "user_pins": "pinterest-user-pins"
+  },
+  "operations": {
+    "pinterest-board": {
+      "id": "pinterest-board",
+      "method": "GET",
+      "path": "/pinterest/board/{username}/{slug}",
+      "pathParams": [
+        "username",
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pinterest username that owns the board",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "patrontequila"
+        },
+        {
+          "description": "Board URL slug, from the board's own /{username}/{slug}/ URL",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "el-cafecito"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pinterest-categories": {
+      "id": "pinterest-categories",
+      "method": "GET",
+      "path": "/pinterest/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pinterest-idea": {
+      "id": "pinterest-idea",
+      "method": "GET",
+      "path": "/pinterest/ideas/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pinterest ideas category id. See GET /pinterest/categories for the full list.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "925056443165"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pinterest-pin": {
+      "id": "pinterest-pin",
+      "method": "GET",
+      "path": "/pinterest/pin/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pinterest pin id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "52846995624279072"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pinterest-search": {
+      "id": "pinterest-search",
+      "method": "GET",
+      "path": "/pinterest/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "minimalist living room"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pinterest-user": {
+      "id": "pinterest-user",
+      "method": "GET",
+      "path": "/pinterest/user/{username}",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pinterest username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "patrontequila"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pinterest-user-boards": {
+      "id": "pinterest-user-boards",
+      "method": "GET",
+      "path": "/pinterest/user/{username}/boards",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pinterest username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "patrontequila"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pinterest-user-pins": {
+      "id": "pinterest-user-pins",
+      "method": "GET",
+      "path": "/pinterest/user/{username}/pins",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pinterest username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "patrontequila"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
